@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>About us</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+
+:root{
+    --tea:#CDE7BE;
+    --tea-dark:#6F9E68;
+    --tea-light:#F6FBF5;
+    --text:#2E3B2F;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--tea-light);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* Navbar */
+
+.navbar{
+    background:var(--tea-dark);
+}
+
+.navbar-brand{
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+}
+
+.nav-link:hover{
+    color:#dff4d5 !important;
+}
+
+/* Hero */
+
+.hero img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* Sections */
+
+.content-box{
+    background:white;
+    border-radius:12px;
+    padding:40px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.content-box img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Footer */
+
+footer{
+    margin-top:auto;
+    background:var(--tea-dark);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.footer-menu{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-bottom:10px;
+}
+
+.footer-menu a{
+    color:white;
+    text-decoration:none;
+    padding:6px 10px;
+    border-radius:20px;
+}
+
+.footer-menu a:hover{
+    background:rgba(255,255,255,.2);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tea-dark), var(--tea));
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 999;
+    transition: all 0.3s ease;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: linear-gradient(135deg, #5f8d5a, #bfe3b2);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+
+.social-icons{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-left:15px;
+}
+
+.social-icons a{
+    font-size:22px;
+    text-decoration:none;
+    display:inline-block;
+    transition:transform .3s;
+}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+}
+
+.social-icons a {
+    font-size: 24px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.fa-facebook{color:#1877F2;}
+.fa-twitter{color:#1DA1F2;}
+.fa-instagram{color:#E4405F;}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+    transition:.3s;
+}
+.news-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.news-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.news-card img{
+    height:220px;
+    width:100%;
+    object-fit:cover;
+}
+
+.news-body{
+    padding:25px;
+}
+
+.news-body h4{
+    margin:15px 0;
+    color:var(--tea-dark);
+    font-weight:bold;
+}
+
+.news-date{
+    color:gray;
+    font-size:14px;
+}
+
+.btn-tea{
+    background:var(--tea-dark);
+    color:white;
+    border-radius:30px;
+    padding:10px 25px;
+    text-decoration:none;
+    display:inline-block;
+    transition:.3s;
+}
+
+.accordion-button{
+    background:#F8D9B5;   /* pale orange */
+    color:#5A3E1B;
+    font-weight:bold;
+}
+
+.member-card{
+    padding:20px;
+    border-radius:15px;
+    background:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:0.3s;
+}
+
+.member-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+}
+
+.member-card h4{
+    color:var(--tea-dark);
+    font-weight:bold;
+}
+
+.member-card p{
+    color:var(--text);
+    font-size:15px;
+}
+
+
+
+.thumbnail-row {
+    background-color: var(--tea-dark); /* same as navbar */
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.thumbnail-row .col {
+    padding: 6px;  /* THIS creates the visible tea gaps */
+}
+
+
+
+
+.thumbnail:hover {
+    border-color: var(--tea);
+    transform: scale(1.05);
+}
+
+.thumbnail {
+    width: 120px;
+    height: 90px;
+    object-fit: cover;
+    cursor: pointer;
+
+    border: 3px solid #ffffff; /* white perimeter (περίγραμμα) */
+    border-radius: 6px;
+
+    transition: 0.3s;
+    background: var(--tea-light);
+}
+
+.thumbnail:hover {
+    border-color: #6F9E68;
+    transform: scale(1.05);
+}
+
+
+
+.gallery-large{
+    width:100%;
+    max-width:900px;
+    height:500px;
+    object-fit:cover;
+    border:4px solid #6F9E68;
+}
+
+.carousel-control-prev,
+.carousel-control-next{
+    width:5%;
+}
+
+@media (min-width:768px){
+   .athlete-img{
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+    border: 4px solid var(--tea-dark);
+    }
+}
+
+@media (max-width: 576px){
+
+    .athlete-img{
+        width: 110px;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 50%;
+        display: block;
+        margin: 0 auto;
+        border: 3px solid var(--tea-dark);
+    }
+
+    .member-card{
+        padding: 15px;
+    }
+
+    .member-card p{
+        font-size: 14px;
+    }
+}
+.navbar-brand{
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+}
+
+.navbar-logo{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand d-flex align-items-center" href="#home">
+    <img src="wheelchair-ball.png"
+         alt="Paralympics Logo"
+         class="navbar-logo me-2">
+    <span>ParaSport Alliance</span>
+</a>
+
+ <div class="social-icons">
+
+        <a href="https://www.facebook.com/" target="_blank">
+            <i class="fa fa-facebook"></i>
+        </a>
+
+        <a href="https://twitter.com/" target="_blank">
+            <i class="fa fa-twitter"></i>
+        </a>
+
+        <a href="https://www.instagram.com/" target="_blank">
+            <i class="fa fa-instagram"></i>
+        </a>
+
+    </div>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+    <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="about.html">about us</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="events.html">Events</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="donate.html">Donate</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="conduct.html">Contact</a>
+        </li>
+
+    </ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<main class="container my-5">
+
+<section id="home" class="hero mb-5">
+
+<img src="hero.jpg" alt="Hero Image">
+
+</section>
+
+<section id="products" class="content-box mb-5">
+
+<div class="row align-items-center">
+
+<div class="col-lg-5">
+
+<img src="imab/img11.jpg" alt="About Us">
+
+</div>
+
+<div class="col-lg-7">
+
+    <section id="members" class="content-box mb-5">
+
+    <h2 class="mb-4 text-center">Our Team</h2>
+
+    <p>
+        Our organization is led by a dedicated team of professionals, volunteers,
+        and community leaders who share a common vision of creating equal
+        opportunities for people with disabilities through sport and inclusion.
+    </p>
+
+    <p>
+        <strong>President</strong><br>
+        The President provides strategic leadership, oversees the organization's
+        mission, and works closely with partners, sponsors, and volunteers to
+        ensure the continued success of our programs and initiatives.
+    </p>
+
+    <p>
+        <strong>Medical Team</strong><br>
+        Our doctors, physiotherapists, and healthcare professionals offer expert
+        medical guidance, rehabilitation support, injury prevention, and wellness
+        services to help our athletes participate safely and confidently.
+    </p>
+
+    <p>
+        <strong>Coaches</strong><br>
+        Our qualified coaches provide personalized training, encouragement, and
+        mentorship, helping athletes improve their skills, build confidence, and
+        reach their full potential both on and off the field.
+    </p>
+
+    <p>
+        <strong>Board Members & Volunteers</strong><br>
+        Our board members and volunteers play a vital role in organizing events,
+        fundraising, supporting athletes and their families, and promoting
+        inclusion throughout the community. Their dedication makes our work
+        possible every day.
+    </p>
+
+    <p>
+        <strong>Together, our team is committed to empowering every athlete,
+        promoting equality, and building a more inclusive future through the
+        power of sport.</strong>
+    </p>
+
+</section>
+
+
+
+</div>
+
+</section>
+
+
+<section id="products" class="content-box mb-5">
+
+<div class="row align-items-center">
+
+<section id="products" class="content-box mb-5">
+
+<section id="pic" class="hero mb-5">
+
+<img src="imab/img12.jpg" alt="img12">
+
+</section>
+</div>
+</section>
+
+<h2 class="text-center mb-5">Our Members</h2>
+
+<div class="row g-4">
+
+    <!-- President -->
+    <div class="col-md-6">
+        <div class="text-center member-card">
+            <img src="imab/img1.jpg" class="rounded-circle athlete-img" alt="President">
+
+            <h4 class="mt-3">President</h4>
+                <strong> Andreas Papadopoulos</strong>
+
+            <p>
+                The President provides leadership and direction for the organization.
+                They oversee all programs, partnerships, and strategic decisions,
+                ensuring the mission of inclusion and support for athletes with disabilities.
+            </p>
+        </div>
+    </div>
+
+    <!-- Secretary General -->
+    <div class="col-md-6">
+        <div class="text-center member-card">
+            <img src="imab/img2.jpg" class="rounded-circle athlete-img" alt="Secretary General">
+
+            <h4 class="mt-3">Secretary General</h4>
+                <strong> Christopher Harris</strong>
+            <p>
+                The Secretary General manages daily operations and coordinates communication
+                between departments, ensuring all activities and events run smoothly.
+            </p>
+        </div>
+    </div>
+
+    <!-- Public Relations -->
+    <div class="col-md-6">
+        <div class="text-center member-card">
+            <img src="imab/img3.jpg" class="rounded-circle athlete-img" alt="Public Relations">
+
+            <h4 class="mt-3">Public Relations Manager</h4>
+                     <strong> Sophia Collins</strong>
+            <p>
+                The Public Relations team promotes the organization, builds community
+                relationships, and manages communication with sponsors and the public.
+            </p>
+        </div>
+    </div>
+
+    <!-- General Coach -->
+    <div class="col-md-6">
+        <div class="text-center member-card">
+            <img src="imab/img4.jpg" class="rounded-circle athlete-img" alt="General Coach">
+
+            <h4 class="mt-3">General Coach</h4>
+                <strong> Georgios Nikolaidis</strong>
+            <p>
+                The General Coach leads training programs and supports athlete development,
+                helping improve performance, confidence, and sports ability.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+
+    </div>
+
+<section id="pic" class="hero mb-5">
+
+<img src="imab/img13.jpg" alt="img14">
+
+</section>
+
+</section>
+
+<section id="international-members" class="content-box mb-5">
+
+    <h2 class="text-center mb-4">Our International Team</h2>
+
+    <p class="text-center mb-5">
+        Our organization is supported by dedicated members from around the world who
+        work together to promote inclusion, accessibility, and equal opportunities
+        for athletes with disabilities.
+    </p>
+
+    <ul class="list-unstyled text-center">
+
+        <li>Yannis Papadopoulos (Greece) - Sports Coordinator</li>
+        <li>Maria Rossi (Italy) - Event Manager</li>
+        <li>James Carter (United Kingdom) - Public Relations Officer</li>
+        <li>Elena Petrova (Bulgaria) - Physiotherapist</li>
+        <li>Lucas Schmidt (Germany) - Volunteer Coordinator</li>
+        <li>Sofia Alvarez (Spain) - Community Support Officer</li>
+        <li>Ahmed Hassan (Egypt) - Medical Advisor</li>
+        <li>Olivia Brown (USA) - Fundraising Manager</li>
+        <li>Konstantinos Nikolaou (Greece) - Head Coach</li>
+        <li>Hiroshi Tanaka (Japan) - Adaptive Sports Trainer</li>
+        <li>Amelia Johnson (Canada) - Inclusion Program Coordinator</li>
+        <li>David Müller (Switzerland) - Sports Development Officer</li>
+
+    </ul>
+
+</section>
+
+<section class="container my-5">
+
+    <h2 class="text-center mb-4">Gallery</h2>
+
+    <p class="text-center mb-5">
+    Explore our gallery to discover the heart of our organization — our facilities and the
+    dedicated people who make our mission possible. From modern training spaces and adaptive
+    sports equipment to inspiring moments with our athletes and team members, our gallery
+    reflects the spirit of inclusion, teamwork, and determination that drives everything we do.
+</p>
+
+    <!-- Thumbnail Carousel -->
+    <div id="thumbCarousel" class="carousel slide mb-4" data-bs-interval="false">
+
+        <div class="carousel-inner">
+
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <div class="row text-center thumbnail-row">
+
+                    <div class="col">
+                        <img src="imab/img5.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+                    </div>
+
+                    <div class="col">
+                        <img src="imab/img6.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+                    </div>
+
+                    <div class="col">
+                        <img src="imab/img7.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+                    </div>
+
+                    <div class="col">
+                        <img src="imab/img8.jpg"  class="img-fluid thumbnail" onclick="changeImage(this)">
+                    </div>
+
+                    <div class="col">
+                        <img src="imab/img9.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+           
+           <div class="carousel-item">
+    <div class="row text-center thumbnail-row">
+
+        <div class="col">
+            <img src="imab/img10.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+        </div>
+
+        <div class="col">
+            <img src="imab/img11.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+        </div>
+
+        <div class="col">
+            <img src="imab/img14.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+        </div>
+
+         <div class="col">
+            <img src="imab/img15.jpg" class="img-fluid thumbnail" onclick="changeImage(this)">
+        </div>
+
+    </div>
+</div>
+
+        </div>
+
+        <!-- Controls -->
+        <button class="carousel-control-prev"
+                type="button"
+                data-bs-target="#thumbCarousel"
+                data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon bg-dark"></span>
+
+        </button>
+
+        <button class="carousel-control-next"
+                type="button"
+                data-bs-target="#thumbCarousel"
+                data-bs-slide="next">
+
+            <span class="carousel-control-next-icon bg-dark"></span>
+
+        </button>
+
+    </div>
+
+    <!-- Large Image -->
+    <div class="text-center">
+        <img id="bigImage"
+           src="imab/img5.jpg"
+             class="img-fluid gallery-large">
+    </div>
+
+</section>
+
+<button id="backToTop" class="back-to-top" onclick="scrollToTop()">
+    <i class="fa fa-arrow-up"></i>
+</button>
+
+
+
+
+
+<footer>
+
+   <div class="footer-menu">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">about us</a>
+    <a href="events.html">Events</a>
+    <a href="donate.html">Donate</a>
+    <a href="conduct.html">Contact</a>
+
+</div>
+
+    <div class="container">
+
+        <p class="mb-0">
+            © 2026 PanKon | All Rights Reserved
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const backToTopBtn = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 300) {
+        backToTopBtn.style.display = "block";
+    } else {
+        backToTopBtn.style.display = "none";
+    }
+
+});
+
+
+
+function changeImage(img){
+
+    document.getElementById("bigImage").src = img.src;
+
+    document.querySelectorAll(".thumbnail").forEach(function(item){
+        item.style.borderColor = "transparent";
+    });
+
+    img.style.borderColor = "#6F9E68";
+}
+
+
+
+function scrollToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

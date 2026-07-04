@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Home</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+
+:root{
+    --tea:#CDE7BE;
+    --tea-dark:#6F9E68;
+    --tea-light:#F6FBF5;
+    --text:#2E3B2F;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--tea-light);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* Navbar */
+
+.navbar{
+    background:var(--tea-dark);
+}
+
+.navbar-brand{
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+}
+
+.nav-link:hover{
+    color:#dff4d5 !important;
+}
+
+/* Hero */
+
+.hero img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* Sections */
+
+.content-box{
+    background:white;
+    border-radius:12px;
+    padding:40px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.content-box img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Footer */
+
+footer{
+    margin-top:auto;
+    background:var(--tea-dark);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.footer-menu{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-bottom:10px;
+}
+
+.footer-menu a{
+    color:white;
+    text-decoration:none;
+    padding:6px 10px;
+    border-radius:20px;
+}
+
+.footer-menu a:hover{
+    background:rgba(255,255,255,.2);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tea-dark), var(--tea));
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 999;
+    transition: all 0.3s ease;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: linear-gradient(135deg, #5f8d5a, #bfe3b2);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+
+.social-icons{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-left:15px;
+}
+
+.social-icons a{
+    font-size:22px;
+    text-decoration:none;
+    display:inline-block;
+    transition:transform .3s;
+}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+}
+
+.social-icons a {
+    font-size: 24px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.fa-facebook{color:#1877F2;}
+.fa-twitter{color:#1DA1F2;}
+.fa-instagram{color:#E4405F;}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+    transition:.3s;
+}
+.news-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.news-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.news-card img{
+    height:220px;
+    width:100%;
+    object-fit:cover;
+}
+
+.news-body{
+    padding:25px;
+}
+
+.news-body h4{
+    margin:15px 0;
+    color:var(--tea-dark);
+    font-weight:bold;
+}
+
+.news-date{
+    color:gray;
+    font-size:14px;
+}
+
+.btn-tea{
+    background:var(--tea-dark);
+    color:white;
+    border-radius:30px;
+    padding:10px 25px;
+    text-decoration:none;
+    display:inline-block;
+    transition:.3s;
+}
+
+.btn-tea:hover{
+    background:#5f8d5a;
+    color:white;
+}
+
+.navbar-brand{
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+}
+
+.navbar-logo{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand d-flex align-items-center" href="#home">
+    <img src="wheelchair-ball.png"
+         alt="Paralympics Logo"
+         class="navbar-logo me-2">
+    <span>ParaSport Alliance</span>
+</a>
+
+ <div class="social-icons">
+
+        <a href="https://www.facebook.com/" target="_blank">
+            <i class="fa fa-facebook"></i>
+        </a>
+
+        <a href="https://twitter.com/" target="_blank">
+            <i class="fa fa-twitter"></i>
+        </a>
+
+        <a href="https://www.instagram.com/" target="_blank">
+            <i class="fa fa-instagram"></i>
+        </a>
+
+    </div>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+    <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="about.html">about us</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="events.html">Events</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="donate.html">Donate</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="conduct.html">Contact</a>
+        </li>
+
+    </ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<main class="container my-5">
+
+<section id="pic" class="hero mb-5">
+
+<img src="hero.jpg" alt="Hero Image">
+
+</section>
+
+<section id="products" class="content-box mb-5">
+
+<div class="row align-items-center">
+
+<div class="col-lg-5">
+
+<img src="girl.jpg" alt="About Us">
+
+</div>
+
+<div class="col-lg-7">
+
+<h2 class="mb-4">Our Purpose</h2>
+
+<p>
+    Our organization is dedicated to creating equal opportunities for people with disabilities to participate in sports, recreation, and community activities. We believe that everyone deserves the chance to experience the physical, emotional, and social benefits of an active lifestyle, regardless of their abilities.
+</p>
+
+<p>
+    Through fundraising, community partnerships, and volunteer support, we help provide access to adaptive sports equipment, training programs, competitions, and educational initiatives. Our goal is to remove barriers, promote inclusion, and empower athletes to reach their full potential.
+</p>
+
+<p>
+    We work closely with athletes, families, coaches, and local communities to build an environment where determination, teamwork, and respect are celebrated. Every donation, volunteer, and supporter helps us inspire confidence, independence, and hope for individuals pursuing their sporting dreams.
+</p>
+
+<p>
+    <strong>
+        Together, we are creating a more inclusive future where ability is recognized before disability and everyone has the opportunity to succeed.
+    </strong>
+</p>
+
+
+
+
+
+</div>
+
+</div>
+
+</section>
+
+<section id="pic" class="hero mb-5">
+
+<img src="imin/img14.jpg" alt="img14">
+
+</section>
+
+<!-- Services -->
+
+<section id="services" class="content-box mb-5">
+
+
+
+<h2 class="mb-4">Our Services</h2>
+
+<p>
+    We are committed to supporting people with disabilities by providing a wide range of services that promote inclusion, independence, and participation in sports. Our programs are designed to help every individual develop their skills, improve their well-being, and achieve their personal goals.
+</p>
+
+<p>
+    Our organization offers professional sports coaching tailored to the needs and abilities of each athlete. Experienced coaches provide personalized training, guidance, and encouragement to help participants build confidence, improve performance, and enjoy the benefits of an active lifestyle.
+</p>
+
+<p>
+    We also provide access to medical support and rehabilitation services, including physiotherapy, sports medicine consultations, injury prevention programs, and wellness assessments. These services help athletes train safely and maintain their physical health throughout their sporting journey.
+</p>
+
+<p>
+    In addition, we organize inclusive sporting events, workshops, educational programs, and community activities that encourage teamwork, friendship, and personal development. Our volunteers and specialists work closely with athletes and their families to ensure everyone receives the support they need.
+</p>
+
+<p>
+    <strong>
+        Through dedication, compassion, and community support, we strive to create opportunities where every individual can participate, compete, and thrive.
+    </strong>
+</p>
+
+</section>
+
+<section id="carouselSection" class="mb-5">
+
+<div id="teaCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="2"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="3"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="4"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="5"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="6"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="7"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="8"></button>
+        <button type="button" data-bs-target="#teaCarousel" data-bs-slide-to="9"></button>
+    </div>
+
+    <!-- Slides -->
+    <div class="carousel-inner rounded shadow">
+
+        <div class="carousel-item active">
+            <img src="imin/img1.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+           <img src="imin/img2.jpg" class="d-block w-100" alt="Tea 6">
+           
+        </div>
+
+        <div class="carousel-item">
+            <img src="imin/img3.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+            <img src="imin/img4.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+          <img src="imin/img5.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+           <img src="imin/img6.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+            <img src="imin/img7.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+           <img src="imin/img8.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+           <img src="imin/img9.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+        <div class="carousel-item">
+           <img src="imin/img10.jpg" class="d-block w-100" alt="Tea 6">
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#teaCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#teaCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+
+</section>
+
+<div class="row g-4">
+
+    <div class="text-center mb-5">
+    <h2>Upcoming Events & Activities</h2>
+    <p class="text-muted">
+        Discover our upcoming sports events, cultural activities, and educational programs designed to promote inclusion, inspire communities, and support people with disabilities.
+    </p>
+</div>
+
+<div class="row g-4">
+
+        <!-- Sports Events -->
+        <div class="col-md-4">
+            <div class="news-card h-100">
+                <img src="imin/img11.jpg" class="card-img-top" alt="Sports Event">
+
+                <div class="news-body">
+
+                    <span class="news-date">
+                        <i class="fa fa-calendar"></i> September 12, 2026
+                    </span>
+
+                    <h4>Inclusive Sports Festival</h4>
+
+                    <p>
+                        Join us for a day of inclusive sports where athletes of all
+                        abilities compete, have fun, and inspire one another through
+                        teamwork, determination, and fair play.
+                    </p>
+
+                    <a href="#" class="btn btn-tea">Read More</a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Concerts & Theatre -->
+        <div class="col-md-4">
+            <div class="news-card h-100">
+                <img src="imin/img12.jpg" class="card-img-top" alt="Concert and Theatre">
+
+                <div class="news-body">
+
+                    <span class="news-date">
+                        <i class="fa fa-calendar"></i> October 5, 2026
+                    </span>
+
+                    <h4>Charity Concert & Theatre Night</h4>
+
+                    <p>
+                        Enjoy an evening of live music and theatre performances while
+                        supporting our mission. All proceeds help fund sports programs
+                        and services for people with disabilities.
+                    </p>
+
+                    <a href="#" class="btn btn-tea">Read More</a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Lectures -->
+        <div class="col-md-4">
+            <div class="news-card h-100">
+                <img src="imin/img13.jpg" class="card-img-top" alt="Educational Lecture">
+
+                <div class="news-body">
+
+                    <span class="news-date">
+                        <i class="fa fa-calendar"></i> November 18, 2026
+                    </span>
+
+                    <h4>Educational Workshops & Lectures</h4>
+
+                    <p>
+                        Attend inspiring lectures and workshops led by athletes,
+                        healthcare professionals, and coaches to learn more about
+                        accessibility, inclusion, and adaptive sports.
+                    </p>
+
+                    <a href="#" class="btn btn-tea">Read More</a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<button id="backToTop" class="back-to-top" onclick="scrollToTop()">
+    <i class="fa fa-arrow-up"></i>
+</button>
+
+
+
+
+
+<footer>
+
+   <div class="footer-menu">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">about us</a>
+    <a href="events.html">Events</a>
+    <a href="donate.html">Donate</a>
+    <a href="conduct.html">Contact</a>
+
+</div>
+
+    <div class="container">
+
+        <p class="mb-0">
+            © 2026 PanKon | All Rights Reserved
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const backToTopBtn = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 300) {
+        backToTopBtn.style.display = "block";
+    } else {
+        backToTopBtn.style.display = "none";
+    }
+
+});
+
+function scrollToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>

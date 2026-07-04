@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Events</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+
+:root{
+    --tea:#CDE7BE;
+    --tea-dark:#6F9E68;
+    --tea-light:#F6FBF5;
+    --text:#2E3B2F;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--tea-light);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* Navbar */
+
+.navbar{
+    background:var(--tea-dark);
+}
+
+.navbar-brand{
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+}
+
+.nav-link:hover{
+    color:#dff4d5 !important;
+}
+
+/* Hero */
+
+.hero img{
+    width:100%;
+    height:450px;
+    object-fit:cover;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* Sections */
+
+.content-box{
+    background:white;
+    border-radius:12px;
+    padding:40px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.content-box img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Footer */
+
+footer{
+    margin-top:auto;
+    background:var(--tea-dark);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.footer-menu{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin-bottom:10px;
+}
+
+.footer-menu a{
+    color:white;
+    text-decoration:none;
+    padding:6px 10px;
+    border-radius:20px;
+}
+
+.footer-menu a:hover{
+    background:rgba(255,255,255,.2);
+}
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none;
+    width: 55px;
+    height: 55px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--tea-dark), var(--tea));
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    z-index: 999;
+    transition: all 0.3s ease;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: linear-gradient(135deg, #5f8d5a, #bfe3b2);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.back-to-top:active {
+    transform: scale(0.95);
+}
+
+
+.social-icons{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-left:15px;
+}
+
+.social-icons a{
+    font-size:22px;
+    text-decoration:none;
+    display:inline-block;
+    transition:transform .3s;
+}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+}
+
+.social-icons a {
+    font-size: 24px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.fa-facebook{color:#1877F2;}
+.fa-twitter{color:#1DA1F2;}
+.fa-instagram{color:#E4405F;}
+
+.social-icons a:hover{
+    transform:scale(1.2);
+    transition:.3s;
+}
+.news-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.news-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+}
+
+.news-card img{
+    height:220px;
+    width:100%;
+    object-fit:cover;
+}
+
+.news-body{
+    padding:25px;
+}
+
+.news-body h4{
+    margin:15px 0;
+    color:var(--tea-dark);
+    font-weight:bold;
+}
+
+.news-date{
+    color:gray;
+    font-size:14px;
+}
+
+.btn-tea{
+    background:var(--tea-dark);
+    color:white;
+    border-radius:30px;
+    padding:10px 25px;
+    text-decoration:none;
+    display:inline-block;
+    transition:.3s;
+}
+
+.accordion-item{
+    border:1px solid var(--tea);
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,.05);
+}
+
+.accordion-button{
+    background:var(--tea);
+    color:var(--text);
+    font-weight:600;
+    transition:.3s;
+}
+
+.accordion-button:not(.collapsed){
+    background:var(--tea-dark);
+    color:white;
+    box-shadow:none;
+}
+
+.accordion-button:hover{
+    background:#b9dca9;
+}
+
+.accordion-button:focus{
+    box-shadow:none;
+    border-color:var(--tea-dark);
+}
+
+.accordion-body{
+    background:var(--tea-light);
+    color:var(--text);
+    line-height:1.7;
+}
+
+.btn-tea:hover{
+    background:#5f8d5a;
+    color:white;
+}
+
+.navbar-brand{
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+}
+
+.navbar-logo{
+    width:60px;
+    height:60px;
+    object-fit:contain;
+    display:block;
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand d-flex align-items-center" href="#home">
+    <img src="wheelchair-ball.png"
+         alt="Paralympics Logo"
+         class="navbar-logo me-2">
+    <span>ParaSport Alliance</span>
+</a>
+
+ <div class="social-icons">
+
+        <a href="https://www.facebook.com/" target="_blank">
+            <i class="fa fa-facebook"></i>
+        </a>
+
+        <a href="https://twitter.com/" target="_blank">
+            <i class="fa fa-twitter"></i>
+        </a>
+
+        <a href="https://www.instagram.com/" target="_blank">
+            <i class="fa fa-instagram"></i>
+        </a>
+
+    </div>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+    <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="about.html">about us</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="events.html">Events</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="donate.html">Donate</a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="conduct.html">Contact</a>
+        </li>
+
+    </ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<main class="container my-5">
+
+<section id="home" class="hero mb-5">
+
+<img src="hero.jpg" alt="Hero Image">
+
+</section>
+
+<section id="products" class="content-box mb-5">
+
+<div class="row align-items-center">
+
+<div class="col-lg-5">
+
+<img src="basketball.jpg" alt="basketball">
+
+</div>
+
+<div class="col-lg-7">
+
+
+
+<h2 class="mb-3">Our Activity Diary</h2>
+
+<p>
+Our activity diary highlights the journey of our athletes throughout the year,
+showing their training, competitions, and community events. Each month is filled
+with opportunities for growth, teamwork, and achievement, as we work together
+to promote inclusion and celebrate sporting excellence. This diary reflects our
+commitment to supporting athletes every step of the way.
+</p>
+
+</div>
+
+</section>
+
+
+<section id="pic" class="hero mb-5">
+
+<img src="lecture.jpg" alt="lecture">
+
+</section>
+
+<!-- Services -->
+
+<section id="services" class="content-box mb-5">
+
+<h2 class="text-center mb-4">Diary 2026</h2>
+
+<section id="diary" class="content-box mb-5">
+
+     <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#jan">
+                January
+            </button>
+        </h2>
+        <div id="jan" class="accordion-collapse collapse show" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>January 5:</strong> New Year's athlete orientation.</li>
+                    <li><strong>January 10:</strong> Winter training camp begins.</li>
+                    <li><strong>January 15:</strong> Medical and fitness assessments.</li>
+                    <li><strong>January 22:</strong> Goal-setting workshops for athletes.</li>
+                    <li><strong>January 29:</strong> Volunteer recruitment campaign.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- February -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#feb">
+                February
+            </button>
+        </h2>
+        <div id="feb" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>February 4:</strong> Adaptive sports coaching sessions.</li>
+                    <li><strong>February 9:</strong> Team-building activities.</li>
+                    <li><strong>February 14:</strong> Community awareness seminars.</li>
+                    <li><strong>February 20:</strong> Nutrition and wellness workshops.</li>
+                    <li><strong>February 27:</strong> Friendly regional competitions.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- March -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mar">
+                March
+            </button>
+        </h2>
+        <div id="mar" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>March 3:</strong> Regional Paralympic qualifiers.</li>
+                    <li><strong>March 8:</strong> Swimming championship.</li>
+                    <li><strong>March 15:</strong> Wheelchair basketball tournament.</li>
+                    <li><strong>March 22:</strong> Sports psychology seminar.</li>
+                    <li><strong>March 29:</strong> School inclusion awareness visits.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- April -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#apr">
+                April
+            </button>
+        </h2>
+        <div id="apr" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>April 2:</strong> Spring training camp.</li>
+                    <li><strong>April 8:</strong> Athletics coaching clinics.</li>
+                    <li><strong>April 14:</strong> Accessibility awareness campaign.</li>
+                    <li><strong>April 21:</strong> Community fundraising event.</li>
+                    <li><strong>April 28:</strong> Equipment maintenance workshops.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- May -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#may">
+                May
+            </button>
+        </h2>
+        <div id="may" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>May 5:</strong> National qualifying competitions.</li>
+                    <li><strong>May 11:</strong> Wheelchair tennis tournament.</li>
+                    <li><strong>May 17:</strong> Youth athlete development program.</li>
+                    <li><strong>May 23:</strong> Volunteer appreciation meeting.</li>
+                    <li><strong>May 30:</strong> Family support workshops.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- June -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jun">
+                June
+            </button>
+        </h2>
+        <div id="jun" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>June 4:</strong> Summer sports camp.</li>
+                    <li><strong>June 10:</strong> Adaptive cycling event.</li>
+                    <li><strong>June 16:</strong> Health and rehabilitation sessions.</li>
+                    <li><strong>June 22:</strong> Sports equipment demonstrations.</li>
+                    <li><strong>June 29:</strong> Outdoor inclusive activities.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#jul">
+                July
+            </button>
+        </h2>
+        <div id="jul" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>July 3:</strong> International friendly competitions.</li>
+                    <li><strong>July 9:</strong> Coach certification seminars.</li>
+                    <li><strong>July 15:</strong> Swimming intensive training.</li>
+                    <li><strong>July 22:</strong> Media interviews with athletes.</li>
+                    <li><strong>July 30:</strong> Volunteer leadership workshops.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- August -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#aug">
+                August
+            </button>
+        </h2>
+        <div id="aug" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>August 4:</strong> Paralympic preparation camp.</li>
+                    <li><strong>August 10:</strong> Athlete performance evaluations.</li>
+                    <li><strong>August 16:</strong> Track and field competitions.</li>
+                    <li><strong>August 23:</strong> Community sports festival.</li>
+                    <li><strong>August 29:</strong> Team strategy meetings.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- September -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sep">
+                September
+            </button>
+        </h2>
+        <div id="sep" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>September 5:</strong> Inclusive Sports Festival.</li>
+                    <li><strong>September 12:</strong> Charity fundraising marathon.</li>
+                    <li><strong>September 18:</strong> Wheelchair racing competition.</li>
+                    <li><strong>September 24:</strong> School sports demonstrations.</li>
+                    <li><strong>September 30:</strong> Athlete recognition ceremony.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- October -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#oct">
+                October
+            </button>
+        </h2>
+        <div id="oct" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>October 4:</strong> Educational accessibility workshops.</li>
+                    <li><strong>October 10:</strong> Coach development conference.</li>
+                    <li><strong>October 16:</strong> Table tennis tournament.</li>
+                    <li><strong>October 23:</strong> Volunteer training sessions.</li>
+                    <li><strong>October 30:</strong> Planning next season's events.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- November -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nov">
+                November
+            </button>
+        </h2>
+        <div id="nov" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>November 5:</strong> Annual awards ceremony.</li>
+                    <li><strong>November 11:</strong> Volunteer appreciation dinner.</li>
+                    <li><strong>November 17:</strong> Fundraising gala.</li>
+                    <li><strong>November 23:</strong> Community outreach activities.</li>
+                    <li><strong>November 29:</strong> Year-end athlete evaluations.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- December -->
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dec">
+                December
+            </button>
+        </h2>
+        <div id="dec" class="accordion-collapse collapse" data-bs-parent="#diaryAccordion">
+            <div class="accordion-body">
+                <ul>
+                    <li><strong>December 3:</strong> Holiday celebration with athletes and volunteers.</li>
+                    <li><strong>December 10:</strong> Christmas charity fundraising event.</li>
+                    <li><strong>December 16:</strong> Annual performance review meeting.</li>
+                    <li><strong>December 22:</strong> Planning next year's competitions and activities.</li>
+                    <li><strong>December 29:</strong> Volunteer recognition and award ceremony.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+   
+
+
+
+
+
+<button id="backToTop" class="back-to-top" onclick="scrollToTop()">
+    <i class="fa fa-arrow-up"></i>
+</button>
+
+
+
+
+
+<footer>
+
+   <div class="footer-menu">
+
+    <a href="index.html">Home</a>
+    <a href="about.html">about us</a>
+    <a href="events.html">Events</a>
+    <a href="donate.html">Donate</a>
+    <a href="conduct.html">Contact</a>
+
+</div>
+
+    <div class="container">
+
+        <p class="mb-0">
+            © 2026 PanKon | All Rights Reserved
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+const backToTopBtn = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 300) {
+        backToTopBtn.style.display = "block";
+    } else {
+        backToTopBtn.style.display = "none";
+    }
+
+});
+
+function scrollToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+</script>
+
+</body>
+
+</html>
